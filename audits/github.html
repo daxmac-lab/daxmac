@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>GitHub Apps: Installation and User Authorization | DaxMac</title>
+  <title>GitHub Apps: Permission Changes and Existing Installations | DaxMac</title>
 
-  <meta name="description" content="Independent research examining developer assumptions around GitHub App installation, repository access and user authorization.">
+  <meta name="description" content="An examination of how permission updates affect existing GitHub App installations, what developers need to account for during feature rollouts, and how authorization state can influence the availability of new functionality.">
 
   <link rel="icon" href="../assets/favicon.png">
 
@@ -239,6 +239,15 @@
       margin-bottom: 20px;
     }
 
+    .research-content h3 {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
     .research-content p {
       font-size: 14px;
       color: var(--muted);
@@ -295,6 +304,10 @@
       color: var(--panel-ink);
     }
 
+    .assumption-panel h3 {
+      color: var(--panel-ink);
+    }
+
     .assumption-panel p {
       color: var(--panel-muted);
     }
@@ -321,17 +334,12 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .evidence-list a {
+    .evidence-list strong {
+      display: block;
       color: var(--navy);
       font-size: 14px;
       font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color .2s ease;
-    }
-
-    .evidence-list a:hover {
-      border-color: var(--accent);
+      line-height: 1.6;
     }
 
     .evidence-list p {
@@ -628,14 +636,11 @@
         </div>
 
         <h1>
-          GitHub Apps: Installation and User Authorization
+          GitHub Apps: Permission Changes and Existing Installations
         </h1>
 
         <p class="hero-description">
-          An examination of the assumptions developers can form when
-          installing a GitHub App, configuring repository access and
-          implementing authorization for operations performed on behalf
-          of individual users.
+          An examination of how permission updates affect existing GitHub App installations, what developers need to account for during feature rollouts, and how authorization state can influence the availability of new functionality.
         </p>
 
         <div class="company-card">
@@ -670,26 +675,29 @@
           <h2>What we examined</h2>
 
           <p>
-            This research follows a developer building an application
-            that accesses an organization's GitHub repositories through
-            a GitHub App.
+            This research follows a developer maintaining a GitHub App that is already installed across multiple organizations.
           </p>
 
           <p>
-            The examination follows the implementation from app
-            configuration and installation through authentication
-            and resource access.
+            The app introduces a new feature that requires additional repository or organization permissions.
           </p>
 
-          <ol class="path-list">
-            <li>Registering and configuring a GitHub App.</li>
-            <li>Selecting the application's requested permissions.</li>
-            <li>Installing the application on an organization.</li>
-            <li>Selecting the repositories the application can access.</li>
-            <li>Authenticating as the application installation.</li>
-            <li>Generating and using an installation access token.</li>
-            <li>Understanding when user-level authorization is required.</li>
-          </ol>
+          <p>
+            The examination follows the implementation from changing the app's permission configuration through customer approval and the handling of installations that have not yet accepted the update.
+          </p>
+
+          <p>
+            The path includes:
+          </p>
+
+          <ul class="path-list">
+            <li>Updating the GitHub App's requested permissions.</li>
+            <li>Understanding which customers must approve the change.</li>
+            <li>Identifying what happens to existing installations before approval.</li>
+            <li>Receiving notification when updated permissions are accepted.</li>
+            <li>Handling API operations that require the newly requested permissions.</li>
+            <li>Maintaining functionality while installations have different permission states.</li>
+          </ul>
 
         </section>
 
@@ -699,19 +707,14 @@
 
           <h2>The assumption identified</h2>
 
-          <blockquote>
-            Installing a GitHub App and granting its requested
-            repository permissions establishes the authorization
-            context needed for the integration's intended GitHub
-            operations, including operations the developer expects
-            to perform on behalf of an individual user.
-          </blockquote>
+          <h3>When a developer adds a new permission to an existing GitHub App, they could reasonably expect the updated permission configuration to become available across the app's existing installations once the change has been saved.</h3>
 
           <p>
-            A developer following an organization-based integration
-            could reasonably form this assumption while connecting
-            installation, repository access and application permissions
-            into a working authorization model.
+            This assumption can influence how a developer implements and releases a new feature, particularly when that feature depends on permissions the existing integration did not previously require.
+          </p>
+
+          <p>
+            The important distinction is between updating what the application requests and having that permission approved for each existing installation.
           </p>
 
         </section>
@@ -722,12 +725,7 @@
 
           <h2>Evidence reviewed</h2>
 
-          <p>
-            The following official GitHub documentation was examined
-            along the implementation path. These sources establish
-            the installation, permission and authentication behaviour
-            relevant to the assumption.
-          </p>
+          <h3>The following official GitHub materials were examined to understand the permission-update lifecycle.</h3>
 
           <div class="evidence-label">
             Official GitHub documentation
@@ -736,106 +734,37 @@
           <ol class="evidence-list">
 
             <li>
-              <a
-                href="https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Installing a GitHub App from a third party
-              </a>
+              <strong>Choosing permissions for a GitHub App</strong>
               <p>
-                Explains installation, repository selection and the
-                distinction between installing an app and authorizing
-                it to act on an individual's behalf.
+                Explains how GitHub App permissions determine the API operations and webhook events available to an application. It also establishes that existing installations continue using their previous permissions until the account owner approves an update.
               </p>
             </li>
 
             <li>
-              <a
-                href="https://docs.github.com/en/apps/using-github-apps/about-using-github-apps"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                About using GitHub Apps
-              </a>
+              <strong>Modifying a GitHub App registration</strong>
               <p>
-                Describes what installation grants, how repository
-                access is selected and when additional authorization
-                may be required.
+                Explains how permission changes are requested and approved. Repository and organization permission additions require approval from the accounts where the app is installed. Account permission additions require approval from users who authorized the app.
               </p>
             </li>
 
             <li>
-              <a
-                href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Authenticating as a GitHub App installation
-              </a>
+              <strong>Best practices for creating a GitHub App</strong>
               <p>
-                Explains installation authentication, the permissions
-                required for resource access and the use of installation
-                access tokens.
+                Recommends allowing time for users to accept new permissions and maintaining backward compatibility while installations are transitioning to the updated permission set. It also documents the <code>new_permissions_accepted</code> installation webhook action.
               </p>
             </li>
 
             <li>
-              <a
-                href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                About authentication with a GitHub App
-              </a>
+              <strong>Webhook events and payloads</strong>
               <p>
-                Distinguishes authentication as the app itself, as an
-                app installation and on behalf of an individual user.
+                Describes the installation webhook and the events developers can use to respond to activity involving their GitHub App installations.
               </p>
             </li>
 
             <li>
-              <a
-                href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Generating a user access token for a GitHub App
-              </a>
+              <strong>Choosing permissions for REST API access</strong>
               <p>
-                Explains user-level access tokens and how the
-                permissions of the application and individual user
-                constrain the resources and operations available.
-              </p>
-            </li>
-
-            <li>
-              <a
-                href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Choosing permissions for a GitHub App
-              </a>
-              <p>
-                Explains the different permission categories and how
-                installation permissions differ from account
-                permissions requiring user authorization.
-              </p>
-            </li>
-
-            <li>
-              <a
-                href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Generating an installation access token
-              </a>
-              <p>
-                Describes how installation access tokens are generated
-                and how their access is constrained by the installation
-                and its permissions.
+                Explains how required permissions are documented for individual REST API endpoints and how insufficient permissions can result in a <code>403</code> response.
               </p>
             </li>
 
@@ -850,140 +779,161 @@
           <h2>What the documentation establishes</h2>
 
           <p>
-            GitHub distinguishes between application installation
-            and user authorization.
+            GitHub does not treat a permission update as an immediate change across every existing installation.
           </p>
 
           <p>
-            <strong>Installation access</strong> allows a GitHub App to
-            access resources available to its installation, subject
-            to the permissions granted and the repositories selected.
-            Requests made using an installation access token are
-            attributed to the application.
+            When an app adds repository or organization permissions, the account owner of each existing installation must approve the additional permissions.
           </p>
 
           <p>
-            <strong>User authorization</strong> establishes a separate
-            authorization relationship that allows the application
-            to make requests on behalf of an individual user.
-            Those requests use a user access token and are constrained
-            by the permissions available to both the application
-            and the user.
+            Until approval occurs, that installation continues using its previous permissions.
           </p>
 
           <p>
-            GitHub explicitly documents that an application can be
-            installed without being authorized, and authorized
-            without being installed.
+            Account permissions follow a separate approval relationship: users who have authorized the app must approve newly requested account permissions.
+          </p>
+
+          <p>
+            GitHub also provides an installation webhook that can notify the app when new permissions have been accepted.
+          </p>
+
+          <p>
+            Its documented best practices recommend maintaining backward compatibility while users have time to approve permission changes.
+          </p>
+
+          <p>
+            This means an app's updated permission configuration and the permissions currently available to its existing installations are not necessarily the same.
+          </p>
+
+        </section>
+
+        <section id="consideration">
+
+          <span class="section-number">05 / Implementation consideration</span>
+
+          <h2>Where developers need to pay attention</h2>
+
+          <p>
+            Consider an application that already provides repository reporting through a GitHub App.
+          </p>
+
+          <p>
+            The product team introduces a new feature that requires an additional repository permission.
+          </p>
+
+          <p>
+            The application registration is updated, and the new feature becomes part of the product.
+          </p>
+
+          <p>
+            However, existing installations that have not approved the permission update continue operating with their previous permissions.
+          </p>
+
+          <p>
+            A developer implementing the feature therefore needs to account for more than the new permission being present in the app configuration.
+          </p>
+
+          <p>
+            The implementation needs to recognize that:
+          </p>
+
+          <ul class="consequence-list">
+            <li>Some installations may already have accepted the new permission.</li>
+            <li>Other installations may still have the previous permission set.</li>
+            <li>Operations requiring the additional permission may not work for installations that have not approved it.</li>
+            <li>The application can use the installation webhook to track acceptance.</li>
+            <li>Existing functionality may need to remain usable while customers transition.</li>
+          </ul>
+
+          <p>
+            The distinction becomes particularly important when a new feature is introduced into an application that already serves multiple organizations.
           </p>
 
         </section>
 
         <section id="consequences">
 
-          <span class="section-number">05 / Potential consequences</span>
+          <span class="section-number">06 / Potential consequences</span>
 
           <h2>Why this matters to implementation</h2>
 
           <p>
-            An application that requires user-attributed operations
-            may need a separate user authorization flow beyond
-            organization installation.
+            If a new feature is implemented on the assumption that all existing installations immediately receive newly requested permissions, the application may behave differently across customers.
           </p>
 
           <p>
-            If an implementation treats installation access and
-            user authorization as interchangeable, the application
-            may lack the authorization context required for its
-            intended functionality.
+            Potential consequences include:
           </p>
 
           <ul class="consequence-list">
-
-            <li>
-              Additional authorization work during integration.
-            </li>
-
-            <li>
-              Unexpected implementation behaviour when an operation
-              requires user-level authorization.
-            </li>
-
-            <li>
-              Additional debugging to identify the authorization
-              context required by an operation.
-            </li>
-
-            <li>
-              More developer support requests during integration
-              and troubleshooting.
-            </li>
-
-            <li>
-              Additional engineering time spent resolving
-              authorization-related implementation issues.
-            </li>
-
+            <li>A feature working for newly approved installations but not for installations still using previous permissions.</li>
+            <li>Developers needing to handle permission-related API failures during the rollout.</li>
+            <li>Additional implementation work to maintain compatibility with older permission states.</li>
+            <li>Support requests from customers who cannot access functionality they expect to be available.</li>
+            <li>Engineering time spent identifying whether a failed operation relates to application logic or an unapproved permission update.</li>
           </ul>
+
+          <p>
+            These are potential consequences of failing to account for the approval lifecycle. They are not claims that GitHub Apps inherently produce these problems.
+          </p>
 
         </section>
 
         <section id="business">
 
-          <span class="section-number">06 / Business relevance</span>
+          <span class="section-number">07 / Business relevance</span>
 
           <h2>Why product teams should care</h2>
 
           <p>
-            Authorization assumptions can influence how developers
-            design integrations, structure authentication flows
-            and allocate responsibility between their application
-            and the underlying platform.
+            A product update does not always mean every existing customer can use the new functionality immediately.
           </p>
 
           <p>
-            When an implementation assumption differs from the
-            authorization model required by the product, the
-            consequences can extend beyond the initial integration.
+            When a feature depends on additional platform permissions, the developer's implementation must account for the approval process that exists between the application and its customers.
           </p>
 
           <p>
-            Additional implementation work, debugging and support
-            requests can consume engineering resources and introduce
-            friction into developer adoption.
+            This affects more than API calls.
           </p>
 
           <p>
-            Understanding where these assumptions can emerge gives
-            product and engineering teams an opportunity to examine
-            their implementation experience from the developer's
-            perspective.
+            It can influence feature availability, release planning, customer communication, compatibility decisions and the support required during a rollout.
+          </p>
+
+          <p>
+            For product and engineering teams, understanding these implementation states helps clarify what customers must do before a new feature becomes available and what the application should do while that transition is taking place.
+          </p>
+
+          <p>
+            For developers, it provides a clearer picture of the responsibilities involved in maintaining an integration as its permission requirements evolve.
           </p>
 
         </section>
 
         <section id="scope">
 
-          <span class="section-number">07 / Research scope</span>
+          <span class="section-number">08 / Research scope</span>
 
           <h2>Scope and independence</h2>
 
           <div class="scope-box">
             <p>
-              This research is based on publicly available GitHub
-              documentation and implementation guidance. It examines
-              a defined developer implementation path and identifies
-              assumptions that may emerge from the material reviewed.
-              No live API calls, SDK execution or production testing
-              were performed.
+              This research is based on publicly available GitHub documentation and implementation guidance.
+            </p>
+
+            <p>
+              It examines a defined GitHub App permission-update journey, identifies a reasonable developer assumption, and connects documented platform behaviour to implementation considerations and potential product consequences.
+            </p>
+
+            <p>
+              No live API calls, SDK execution or production testing were performed.
             </p>
           </div>
 
           <p style="margin-top: 22px; font-size: 12px;">
-            This is independent research conducted by DaxMac.
-            It was not commissioned, sponsored or endorsed by GitHub.
-            GitHub and its logo are the property of their respective
-            owner.
+            This is independent research conducted by DaxMac. It was not commissioned, sponsored or endorsed by GitHub. GitHub and its logo are the property of their respective owner.
           </p>
 
         </section>
@@ -1001,6 +951,7 @@
             <li><a href="#assumption">Developer assumption</a></li>
             <li><a href="#evidence">Evidence reviewed</a></li>
             <li><a href="#distinction">Documented distinction</a></li>
+            <li><a href="#consideration">Implementation consideration</a></li>
             <li><a href="#consequences">Potential consequences</a></li>
             <li><a href="#business">Business relevance</a></li>
             <li><a href="#scope">Research scope</a></li>
