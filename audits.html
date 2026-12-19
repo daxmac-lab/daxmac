@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 
   <title>Independent Research | DaxMac</title>
 
-  <meta name="description" content="Explore independent DaxMac research examining developer implementation paths, reasonable developer assumptions, product behavior, and potential implementation consequences.">
+  <meta name="description" content="Independent DaxMac research exploring plausible developer mental models, how they could shape implementation decisions, and the potential consequences for products and engineering teams.">
 
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -22,11 +23,11 @@
 
   <style>
     .research-intro {
-      max-width: 760px;
+      max-width: 780px;
     }
 
     .research-intro p {
-      max-width: 700px;
+      max-width: 720px;
     }
 
     .research-section {
@@ -79,7 +80,7 @@
     }
 
     .research-card__description {
-      max-width: 650px;
+      max-width: 660px;
       color: var(--muted, #626D78);
       line-height: 1.8;
     }
@@ -105,7 +106,7 @@
 
     .research-card__detail-value {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .research-card__link {
@@ -115,15 +116,29 @@
       text-decoration: none;
     }
 
+    .research-principle {
+      max-width: 780px;
+      margin: 28px 0 0;
+      padding: 28px 30px;
+      border-left: 3px solid var(--accent, #A97524);
+      background: var(--surface, #FBFAF7);
+    }
+
+    .research-principle p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
     .research-method {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 30px;
-      margin-top: 28px;
+      gap: 24px;
+      margin-top: 30px;
     }
 
     .research-method__item {
-      padding: 24px;
+      padding: 26px;
       border: 1px solid var(--line, #D9DDE0);
       background: var(--surface, #FBFAF7);
     }
@@ -144,11 +159,34 @@
     .research-method__item p {
       margin: 0;
       color: var(--muted, #626D78);
-      line-height: 1.7;
+      line-height: 1.75;
+    }
+
+    .research-distinction {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .research-distinction__item {
+      padding: 26px;
+      border: 1px solid var(--line, #D9DDE0);
+    }
+
+    .research-distinction__item h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .research-distinction__item p {
+      margin: 0;
+      color: var(--muted, #626D78);
+      line-height: 1.75;
     }
 
     .research-scope {
-      padding: 30px;
+      padding: 34px;
       background: var(--panel, #172B3A);
       color: var(--panel-ink, #F7F5EF);
     }
@@ -180,12 +218,17 @@
       }
 
       .research-card__details,
-      .research-method {
+      .research-method,
+      .research-distinction {
         grid-template-columns: 1fr;
       }
 
       .research-section {
         padding: 44px 0;
+      }
+
+      .research-scope {
+        padding: 25px;
       }
     }
   </style>
@@ -202,25 +245,26 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="audits.html">Independent Research</a>
-      <a href="field-notes.html">Field Notes</a>
-      <a href="about.html">About</a>
-      <a href="index.html#contact">Contact</a>
+        <a href="index.html">Home</a>
+        <a href="audits.html">Independent Research</a>
+        <a href="field-notes.html">Field Notes</a>
+        <a href="about.html">About</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
 
       <button
-      class="nav-toggle"
-      id="nav-toggle"
-      type="button"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      aria-controls="site-nav">
-      Menu
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-nav">
+        Menu
       </button>
 
     </div>
   </header>
+
 
   <main>
 
@@ -228,30 +272,46 @@
     <section class="page-intro">
       <div class="wrap research-intro">
 
-        <p class="eyebrow">DaxMac / Research</p>
+        <p class="eyebrow">DaxMac / Independent Research</p>
 
         <h1 class="page-intro__title">
           Independent Research
         </h1>
 
         <p class="lede">
-          Examining how developers understand, configure, and implement
-          developer-facing products — and where reasonable implementation
-          assumptions can extend beyond what the product actually establishes.
+          Exploring how developers could understand a product,
+          the mental models they might carry into implementation,
+          and what those understandings could mean in production.
         </p>
 
         <p>
-          DaxMac independently examines public implementation paths across
-          product documentation, APIs, SDKs, examples, and implementation
-          guidance.
+          Developers do not implement products by interpreting every
+          instruction in isolation. They draw on previous experience,
+          familiar patterns, quick interpretations and expectations
+          about how software systems should behave.
         </p>
 
         <p>
-          The objective is to identify assumptions a developer could reasonably
-          form, establish what the available product evidence demonstrates,
-          and examine the potential consequences for implementation and the
-          teams supporting it.
+          Those expectations can shape implementation decisions.
+          Sometimes, a developer could carry an understanding into
+          production that differs from what the product actually
+          establishes.
         </p>
+
+        <p>
+          DaxMac independently examines these possibilities. The work
+          goes beyond describing product functionality to consider
+          the human reasoning that could influence how a developer
+          builds around it.
+        </p>
+
+        <div class="research-principle">
+          <p>
+            A product can work as designed, its documentation can be
+            accurate, and a developer can still form an understanding
+            that creates consequences when carried into implementation.
+          </p>
+        </div>
 
       </div>
     </section>
@@ -261,14 +321,16 @@
     <section class="research-section">
       <div class="wrap">
 
-        <p class="eyebrow">01 / Featured Research</p>
+        <p class="eyebrow">01 / Research Examples</p>
 
-        <h2>Research and Implementation Reviews</h2>
+        <h2>Examining developer mental models</h2>
 
         <p>
-          Each research entry examines a defined implementation path and
-          presents the reasoning, product evidence, and implementation
-          implications behind the review.
+          These independent research examples explore plausible
+          developer understandings in the context of real products.
+          Each examines a possible mental model, why it could seem
+          reasonable, and what might follow if it influenced
+          implementation decisions.
         </p>
 
         <!-- GITHUB RESEARCH CARD -->
@@ -277,7 +339,7 @@
           <div>
             <img
               class="research-card__logo"
-              src="github-logo.png"
+              src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
               alt="GitHub logo"
               loading="lazy"
             >
@@ -287,46 +349,50 @@
 
             <div class="research-card__meta">
               <span class="research-card__tag">Independent Research</span>
-              <span class="research-card__tag">Developer Implementation Review</span>
+              <span class="research-card__tag">Mental Model Analysis</span>
             </div>
 
             <h3 class="research-card__title">
-              GitHub Apps: Installation and User Authorization
+              GitHub Apps: When an Installation Is Mistaken for a Personal Connection
             </h3>
 
             <p class="research-card__description">
-              Examining the implementation path involved in building an
-              application that accesses an organization's GitHub repositories
-              through a GitHub App.
+              A developer building an integration around GitHub Apps
+              could treat the person who initiated an organization's
+              app installation as the continuing owner of that
+              connection.
             </p>
 
             <p class="research-card__description">
-              The research examines the distinction between installing a
-              GitHub App and authorizing it to act on behalf of an individual
-              user — including the assumptions a developer could form about
-              the access established during installation.
+              This example examines what could happen if that
+              understanding shapes the way an integration handles
+              ownership, employee departures and connection
+              continuity — even though an organization-level
+              GitHub App installation is not simply a personal
+              connection.
             </p>
 
             <div class="research-card__details">
 
               <div>
                 <span class="research-card__detail-label">
-                  Implementation Path
+                  Product Context
                 </span>
 
                 <span class="research-card__detail-value">
-                  GitHub App installation, permissions, authentication,
-                  installation access, and user authorization.
+                  GitHub Apps, organization installations,
+                  access and integration lifecycle.
                 </span>
               </div>
 
               <div>
                 <span class="research-card__detail-label">
-                  Research Method
+                  Research Basis
                 </span>
 
                 <span class="research-card__detail-value">
-                  Public documentation and implementation guidance.
+                  Public product documentation, followed by
+                  independent mental-model development.
                   No live API or SDK testing.
                 </span>
               </div>
@@ -336,7 +402,7 @@
             <a
               class="research-card__link"
               href="audits/github.html"
-              aria-label="Read the independent GitHub implementation research"
+              aria-label="Read the independent GitHub research example"
             >
               Read the research →
             </a>
@@ -348,18 +414,19 @@
     </section>
 
 
-    <!-- RESEARCH APPROACH -->
+    <!-- WHAT THE RESEARCH EXAMINES -->
     <section class="research-section">
       <div class="wrap">
 
-        <p class="eyebrow">02 / Research Approach</p>
+        <p class="eyebrow">02 / What We Examine</p>
 
-        <h2>How We Examine Implementation Paths</h2>
+        <h2>The understanding behind the implementation</h2>
 
         <p>
-          We approach the product from the developer's perspective,
-          following the steps involved in implementing a specific capability.
-          The review focuses on the assumptions that can emerge along that path.
+          The focus is not simply whether a developer can complete
+          an implementation step. It is the understanding they
+          could develop while doing so, and how that understanding
+          might influence decisions beyond the immediate task.
         </p>
 
         <div class="research-method">
@@ -367,48 +434,50 @@
           <div class="research-method__item">
             <span class="research-method__number">01</span>
 
-            <h3>Trace the implementation</h3>
+            <h3>Product understanding</h3>
 
             <p>
-              Identify the developer's objective and follow the relevant
-              setup, configuration, authentication, integration, or
-              operational steps.
+              We study the product, its capabilities and the
+              implementation journey to understand what a developer
+              is working with and what the product is designed to do.
             </p>
           </div>
 
           <div class="research-method__item">
             <span class="research-method__number">02</span>
 
-            <h3>Identify reasonable assumptions</h3>
+            <h3>Independent mental-model development</h3>
 
             <p>
-              Examine what a developer could reasonably conclude about
-              product capabilities, expected behavior, and the
-              responsibilities handled by the product.
+              We then reason independently about how a developer
+              could interpret the product, draw conclusions from
+              familiar experiences, or form an incorrect but
+              plausible understanding.
             </p>
           </div>
 
           <div class="research-method__item">
             <span class="research-method__number">03</span>
 
-            <h3>Examine the evidence</h3>
+            <h3>Implementation consequences</h3>
 
             <p>
-              Review the relevant official documentation and implementation
-              guidance to establish what the product actually supports,
-              requires, or leaves to the developer.
+              We consider what could happen if that understanding
+              influences architecture, configuration, integration,
+              ownership, verification or ongoing operation.
             </p>
           </div>
 
           <div class="research-method__item">
             <span class="research-method__number">04</span>
 
-            <h3>Assess potential implications</h3>
+            <h3>Business significance</h3>
 
             <p>
-              Explain where an assumption could extend beyond the documented
-              behavior and what that distinction could mean for implementation,
-              engineering, or support.
+              We assess whether the potential consequences could
+              create meaningful engineering work, operational
+              overhead, support pressure, implementation delays
+              or customer-facing disruption.
             </p>
           </div>
 
@@ -418,33 +487,128 @@
     </section>
 
 
-    <!-- RESEARCH SCOPE -->
+    <!-- HOW TO INTERPRET THE RESEARCH -->
+    <section class="research-section">
+      <div class="wrap">
+
+        <p class="eyebrow">03 / Interpreting the Research</p>
+
+        <h2>Possibility, not an allegation of observed behaviour.</h2>
+
+        <p>
+          Independent mental-model research is deliberately
+          different from a user study or a report of confirmed
+          customer misunderstandings.
+        </p>
+
+        <div class="research-distinction">
+
+          <div class="research-distinction__item">
+            <h3>What the research proposes</h3>
+
+            <p>
+              A plausible but potentially incorrect understanding
+              that a developer could form, the reasoning that
+              makes it conceivable, and the consequences that
+              could follow if it guides implementation.
+            </p>
+          </div>
+
+          <div class="research-distinction__item">
+            <h3>What the research does not claim</h3>
+
+            <p>
+              That developers have actually expressed or acted
+              on the proposed understanding, that a customer
+              incident has occurred, or that the product itself
+              is defective.
+            </p>
+          </div>
+
+        </div>
+
+        <p style="margin-top:28px;">
+          Product behaviour and technical context are grounded
+          in the available product information. The proposed
+          mental models are independent hypotheses, not
+          reported customer findings. Potential consequences
+          are described conditionally rather than presented
+          as established incidents.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- WHY IT MATTERS -->
+    <section class="research-section">
+      <div class="wrap">
+
+        <p class="eyebrow">04 / Why It Matters</p>
+
+        <h2>Small differences in understanding can have wider implications.</h2>
+
+        <p>
+          An implementation decision can appear reasonable in
+          isolation. Its implications may only become visible
+          when the integration is used across more repositories,
+          accounts, teams, environments or operational scenarios.
+        </p>
+
+        <p>
+          If an incorrect mental model influences how a developer
+          designs or implements a capability, the resulting
+          consequences could extend beyond the original code.
+          They may involve additional engineering intervention,
+          complicated customer handovers, investigation work,
+          manual operational processes or interruptions to
+          customer workflows.
+        </p>
+
+        <p>
+          These are the kinds of potential implications DaxMac
+          examines: not just whether an implementation works,
+          but whether the understanding guiding it could create
+          avoidable responsibilities or costs later.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- SCOPE -->
     <section class="research-section">
       <div class="wrap">
 
         <div class="research-scope">
 
-          <p class="eyebrow">03 / Research Scope</p>
+          <p class="eyebrow">05 / Scope and Independence</p>
 
-          <h2>Evidence-led. Independent. Clearly scoped.</h2>
+          <h2>Independent reasoning. Clearly defined boundaries.</h2>
 
           <p>
-            Public research examines publicly available product documentation,
-            API and SDK references, implementation examples, and related
-            technical guidance.
+            Public research uses publicly available product
+            information to establish the context needed to
+            understand the product and its implementation journey.
+            The mental models and their potential implications
+            are then developed independently.
           </p>
 
           <p>
-            <strong>Independent research does not imply a commissioned
-            engagement, a partnership, or an endorsement by the company
-            whose product is examined.</strong>
+            <strong>
+              A published research example does not establish
+              that the company has experienced the proposed
+              situation, that its customers hold the proposed
+              mental model, or that the company commissioned
+              or endorsed the research.
+            </strong>
           </p>
 
           <p>
-            Where live API execution, SDK testing, or controlled validation
-            has not been performed, that limitation is stated explicitly.
-            Findings are based on the evidence reviewed, and potential
-            consequences are distinguished from observed customer incidents.
+            The scope of each example is stated explicitly.
+            Where live API execution, SDK testing, controlled
+            validation or access to private implementation
+            information has not been performed, that is made clear.
           </p>
 
         </div>
@@ -453,39 +617,7 @@
     </section>
 
 
-    <!-- COMMERCIAL RELEVANCE -->
-    <section class="research-section">
-      <div class="wrap">
-
-        <p class="eyebrow">04 / Why This Work Matters</p>
-
-        <h2>Product behavior is only part of the implementation experience.</h2>
-
-        <p>
-          Developers make decisions based on what a product's interfaces,
-          documentation, examples, and implementation guidance lead them
-          to understand.
-        </p>
-
-        <p>
-          When a reasonable assumption extends beyond what the product
-          actually handles, the difference can create additional implementation
-          work, engineering intervention, support requests, or unexpected
-          operational responsibilities.
-        </p>
-
-        <p>
-          Independent review gives product and engineering teams another
-          perspective on those implementation paths — one focused on what
-          developers may reasonably understand before the consequences
-          become visible internally.
-        </p>
-
-      </div>
-    </section>
-
-
-    <!-- CTA -->
+    <!-- COMMERCIAL CTA -->
     <section class="research-section">
       <div class="wrap">
 
@@ -494,18 +626,27 @@
           <p class="eyebrow">DaxMac / Engagements</p>
 
           <h2>
-            Have an implementation path worth examining?
+            What might developers misunderstand about your product?
           </h2>
 
           <p>
-            DaxMac provides evidence-backed Developer Implementation Reviews
-            for companies building developer-facing products.
+            DaxMac provides independent Developer Implementation
+            Reviews for companies building APIs, SDKs and other
+            developer-facing products.
           </p>
 
           <p>
-            Each engagement examines a defined implementation path,
-            identifies reasonable developer assumptions, and documents
-            the implications worth the team's attention.
+            We examine how developers could understand and
+            implement a product, independently develop plausible
+            mental models, and assess the potential consequences
+            those understandings could have in production.
+          </p>
+
+          <p>
+            The objective is to give product and engineering
+            leaders an outside perspective on implementation
+            risks that may not be apparent from product
+            functionality or documentation alone.
           </p>
 
           <a class="btn btn--primary" href="mailto:goodness@daxmac.cc">
