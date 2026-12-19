@@ -1,14 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | DaxMac</title>
-  <meta name="description" content="DaxMac provides independent, evidence-backed Developer Implementation Reviews of APIs, SDKs, configuration, and product workflows to examine developer assumptions and implementation responsibilities.">
+
+  <title>About DaxMac | Independent Developer Implementation Reviews</title>
+  <meta name="description" content="Discover DaxMac's independent approach to examining developer mental models, product understanding and the potential consequences of implementation decisions.">
+
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3G8JYVSPW5"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -16,281 +19,917 @@
     gtag('js', new Date());
     gtag('config', 'G-3G8JYVSPW5');
   </script>
+
+  <style>
+    /* =========================================
+       DAXMAC ABOUT PAGE
+       Page-specific styling
+    ========================================= */
+
+    .about-page {
+      --about-ink: #142033;
+      --about-muted: #637083;
+      --about-accent: #2864d8;
+      --about-border: #e4e9f0;
+      --about-soft: #f5f7fa;
+      color: var(--about-ink);
+      overflow: hidden;
+    }
+
+    .about-page .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .about-page p {
+      line-height: 1.8;
+    }
+
+    .about-page a {
+      transition: color .2s ease, background .2s ease,
+                  border-color .2s ease, transform .2s ease;
+    }
+
+    /* HERO */
+
+    .about-hero {
+      padding: 90px 0 64px;
+    }
+
+    .about-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      color: var(--about-accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .about-eyebrow::before {
+      content: "";
+      width: 23px;
+      height: 2px;
+      background: var(--about-accent);
+    }
+
+    .about-hero h1 {
+      max-width: 900px;
+      margin: 0 0 26px;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.09;
+      letter-spacing: -.045em;
+      font-weight: 750;
+    }
+
+    .about-hero__intro {
+      max-width: 760px;
+      margin: 0;
+      color: var(--about-muted);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.75;
+    }
+
+    .about-hero__image {
+      margin-top: 52px;
+      overflow: hidden;
+      border-radius: 13px;
+      background: #e8edf3;
+    }
+
+    .about-hero__image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+
+    /* SHARED SECTION STYLES */
+
+    .about-section {
+      padding: 88px 0;
+      border-top: 1px solid var(--about-border);
+    }
+
+    .about-section__heading {
+      max-width: 760px;
+      margin-bottom: 38px;
+    }
+
+    .about-section__heading h2 {
+      margin: 0 0 19px;
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.17;
+      letter-spacing: -.035em;
+    }
+
+    .about-section__heading p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--about-muted);
+      font-size: 17px;
+    }
+
+    .about-section__label {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--about-accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    /* PERSPECTIVE */
+
+    .about-perspective {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-perspective__statement {
+      position: sticky;
+      top: 35px;
+    }
+
+    .about-perspective__statement h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+    }
+
+    .about-perspective__content p {
+      margin: 0 0 21px;
+      color: var(--about-muted);
+      font-size: 16px;
+    }
+
+    .about-perspective__content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlight {
+      margin-top: 32px;
+      padding: 23px 25px;
+      border-left: 3px solid var(--about-accent);
+      background: var(--about-soft);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .about-highlight p {
+      margin: 0;
+      color: var(--about-ink);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    /* WHAT WE EXAMINE */
+
+    .about-examine {
+      background: var(--about-soft);
+    }
+
+    .about-examine__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .about-examine__item {
+      min-height: 185px;
+      padding: 27px;
+      border: 1px solid var(--about-border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .about-examine__number {
+      display: block;
+      margin-bottom: 21px;
+      color: var(--about-accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .08em;
+    }
+
+    .about-examine__item h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .about-examine__item p {
+      margin: 0;
+      color: var(--about-muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .about-examine__closing {
+      max-width: 760px;
+      margin: 32px 0 0;
+      color: var(--about-muted);
+      font-size: 15px;
+    }
+
+    /* METHODOLOGY */
+
+    .about-method__steps {
+      margin-top: 46px;
+      border-top: 1px solid var(--about-border);
+    }
+
+    .about-method__step {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 28px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--about-border);
+    }
+
+    .about-method__number {
+      color: var(--about-accent);
+      font-size: 25px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .about-method__step h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+
+    .about-method__step p {
+      max-width: 730px;
+      margin: 0;
+      color: var(--about-muted);
+      font-size: 16px;
+    }
+
+    .about-method__note {
+      margin-top: 28px;
+      padding: 20px 23px;
+      background: var(--about-soft);
+      border-radius: 8px;
+      color: var(--about-muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* INDEPENDENCE */
+
+    .about-independence {
+      background: var(--about-ink);
+      color: #fff;
+    }
+
+    .about-independence .about-section__heading h2 {
+      color: #fff;
+    }
+
+    .about-independence .about-section__heading p {
+      color: #c0cad8;
+    }
+
+    .about-independence__body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 35px;
+    }
+
+    .about-independence__body p {
+      margin: 0;
+      color: #c0cad8;
+      font-size: 16px;
+    }
+
+    .about-independence__statement {
+      margin-top: 48px;
+      padding-top: 27px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      font-size: clamp(22px, 3vw, 31px);
+      font-weight: 650;
+      line-height: 1.45;
+      letter-spacing: -.025em;
+      max-width: 850px;
+    }
+
+    /* FOUNDER */
+
+    .about-founder {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .about-founder__portrait {
+      overflow: hidden;
+      border-radius: 11px;
+      background: var(--about-soft);
+    }
+
+    .about-founder__portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about-founder__content h2 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -.035em;
+    }
+
+    .about-founder__role {
+      margin: 0 0 30px;
+      color: var(--about-accent);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .about-founder__content > p:not(.about-founder__role) {
+      margin: 0 0 19px;
+      color: var(--about-muted);
+      font-size: 16px;
+    }
+
+    .about-founder__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 29px;
+    }
+
+    .about-founder__links a {
+      color: var(--about-accent);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .about-founder__links a:hover {
+      color: var(--about-ink);
+      text-decoration: underline;
+    }
+
+    /* CTA */
+
+    .about-cta {
+      padding: 75px 0;
+      border-top: 1px solid var(--about-border);
+      background: var(--about-soft);
+    }
+
+    .about-cta__inner {
+      max-width: 760px;
+    }
+
+    .about-cta h2 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.17;
+      letter-spacing: -.035em;
+    }
+
+    .about-cta p {
+      margin: 0 0 28px;
+      color: var(--about-muted);
+      font-size: 16px;
+    }
+
+    .about-cta .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 6px;
+      background: var(--about-accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .about-cta .btn:hover {
+      background: #194eae;
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      .about-page .wrap {
+        width: min(100% - 36px, 1120px);
+      }
+
+      .about-hero {
+        padding: 62px 0 43px;
+      }
+
+      .about-hero h1 {
+        font-size: clamp(36px, 10vw, 49px);
+      }
+
+      .about-hero__image {
+        margin-top: 35px;
+        border-radius: 8px;
+      }
+
+      .about-hero__image img {
+        aspect-ratio: 4 / 3;
+      }
+
+      .about-section {
+        padding: 62px 0;
+      }
+
+      .about-perspective {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-perspective__statement {
+        position: static;
+      }
+
+      .about-examine__grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .about-examine__item {
+        min-height: auto;
+        padding: 23px;
+      }
+
+      .about-method__step {
+        grid-template-columns: 45px 1fr;
+        gap: 15px;
+        padding: 27px 0;
+      }
+
+      .about-method__number {
+        font-size: 21px;
+      }
+
+      .about-method__step h3 {
+        font-size: 19px;
+      }
+
+      .about-independence__body {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .about-founder {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .about-founder__portrait {
+        max-width: 260px;
+      }
+
+      .about-cta {
+        padding: 60px 0;
+      }
+
+      .about-founder__links {
+        gap: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-page a {
+        transition: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <!-- ============ HEADER ============ -->
+  <!-- HEADER -->
   <header class="site-header">
     <div class="wrap site-header__inner">
+
       <a class="brand" href="index.html" aria-label="DaxMac home">
         <img class="brand__mark" src="assets/logo.png" alt="DaxMac">
       </a>
 
-      <!-- Hardcoded nav (matches your homepage setup) -->
-     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="audits.html">Independent Research</a>
-      <a href="field-notes.html">Field Notes</a>
-      <a href="about.html">About</a>
-      <a href="index.html#contact">Contact</a>
-     </nav>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="audits.html">Independent Research</a>
+        <a href="field-notes.html">Field Notes</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
 
       <button
-      class="nav-toggle"
-      id="nav-toggle"
-      type="button"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      aria-controls="site-nav">
-      Menu
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-nav">
+        Menu
       </button>
-      
+
     </div>
   </header>
 
-  <main>
 
-    <!-- ============ PAGE INTRO ============ -->
-    <section class="page-intro">
+  <main class="about-page">
+
+    <!-- 01. INTRODUCTION -->
+    <section class="about-hero">
       <div class="wrap">
-        <p class="eyebrow">About DaxMac</p>
-        <h1 class="page-intro__title">We examine how developers interpret and implement developer-facing products.</h1>
-        <p class="page-intro__lede">
-          DaxMac independently examines defined implementation paths across APIs, SDKs, configuration, examples, and product behavior. We identify the assumptions developers can reasonably form, assess what the evidence establishes, and highlight concerns worth addressing.
+
+        <p class="about-eyebrow">About DaxMac</p>
+
+        <h1>
+          A different perspective on how developers understand products.
+        </h1>
+
+        <p class="about-hero__intro">
+          DaxMac is an independent practice examining the mental models developers could form when working with APIs, SDKs, platforms and other developer-facing products. We consider how those understandings could influence implementation decisions and what their consequences might mean for the companies building those products.
         </p>
+
+        <div class="about-hero__image">
+          <img
+            src="assets/about-hero.png"
+            alt="Modern glass office building reflecting the surrounding environment">
+        </div>
+
       </div>
     </section>
 
-    <article class="article">
+
+    <!-- 02. THE THINKING BEHIND THE WORK -->
+    <section class="about-section">
       <div class="wrap">
 
-        <!-- ============ WHAT IS DAXMAC ============ -->
-        <div class="article__body">
-          <p>
-            A developer builds an understanding of a product from the APIs, SDKs, examples, configuration, interfaces, and behavior they encounter. That understanding can be reasonable but incomplete or incorrect.
-          </p>
+        <div class="about-perspective">
 
-          <p>
-            When an implementation assumption doesn't match what the product actually requires or does, the consequences can extend beyond the developer. They may appear as failed integrations, additional support requests, engineering escalations, implementation delays, or production issues.
-          </p>
-
-          <p>
-            DaxMac examines these implementation paths from the customer's perspective, providing evidence-backed findings that help teams understand where implementation can break down and prioritize concerns that warrant attention.
-          </p>
-        </div>
-
-        <!-- ============ WHAT DAXMAC DOES ============ -->
-        <div class="article__body">
-          <h2>What DaxMac Does</h2>
-
-          <p>
-            DaxMac examines how a developer would implement a developer-facing product to achieve a specific result.
-          </p>
-
-          <p>
-            We take a defined implementation path—such as integrating an API, configuring an SDK, setting up a deployment, connecting a tool, or testing a workflow—and work through it from the customer's side.
-          </p>
-
-          <p>
-            We examine what the product leads the developer to believe, what the implementation actually requires, and where those two can diverge.
-          </p>
-
-          <p>
-            Where necessary, we validate behavior directly through the API, SDK, product, or deployment workflow rather than relying only on what the product says should happen.
-          </p>
-
-          <p>
-            The objective is to establish which assumptions a developer could reasonably form, what the available evidence supports, and where the implementation creates uncertainty about responsibilities or expected behavior. We explain the potential consequences and highlight concerns worth evaluating.
-          </p>
-        </div>
-
-        <!-- ============ WHAT DAXMAC HELPS ADDRESS ============ -->
-        <div class="article__body">
-          <h2>What DaxMac Helps Companies Address</h2>
-
-          <p>
-            A developer's understanding of a product is shaped by the information and behavior available during implementation. Even when a product works as designed, that understanding may not fully reflect the responsibilities, requirements, or behavior involved.
-          </p>
-
-          <p>
-            A developer may reasonably interpret an example as complete, assume a configuration is handled automatically, or misunderstand which responsibilities remain on their side. These assumptions can shape how they approach the implementation.
-          </p>
-
-          <p>Depending on the product and implementation path, these gaps can contribute to:</p>
-
-          <ul>
-            <li>Failed or incomplete integrations</li>
-            <li>Repeated implementation questions and additional support requests</li>
-            <li>Engineering escalations</li>
-            <li>Delayed implementations and customer onboarding</li>
-            <li>Broken customer workflows</li>
-            <li>Production-readiness issues</li>
-            <li>Difficulty adopting or using the product as intended</li>
-          </ul>
-
-          <p>
-            DaxMac connects these potential consequences to the assumptions and implementation responsibilities established by the evidence, helping teams evaluate which concerns warrant further attention.
-          </p>
-
-          <p class="note">
-            These are potential consequences to investigate, not outcomes that every review will necessarily uncover.
-          </p>
-        </div>
-
-        <!-- ============ HOW WE INVESTIGATE ============ -->
-        <div class="article__body">
-          <h2>How We Investigate</h2>
-
-          <p>
-            We begin with a defined implementation objective and follow the path a developer would take to achieve it. The review examines how the product communicates requirements, assigns responsibilities, and behaves throughout that process.
-          </p>
-
-          <p>A Developer Implementation Review can involve:</p>
-
-          <ul>
-            <li>
-              <strong>Following the customer path.</strong> We work through the steps a developer would take to implement the product and achieve the intended result.
-            </li>
-            <li>
-              <strong>Examining the relevant product surfaces.</strong> We investigate the APIs, SDKs, configuration, examples, workflows, product behavior, and other elements the developer relies on.
-            </li>
-            <li>
-              <strong>Validating behavior.</strong> Where the implementation depends on actual system behavior, we can test it directly through the product, API, SDK, or deployment workflow.
-            </li>
-            <li>
-              <strong>Tracing implementation responsibilities.</strong> We identify what the product handles, what the customer must configure or manage, and where an incorrect assumption can enter the implementation.
-            </li>
-            <li>
-              <strong>Documenting the evidence.</strong> We connect findings to the relevant implementation steps and the evidence used to establish them.
-            </li>
-          </ul>
-
-          <p class="note">
-            The scope depends on the implementation path and the questions the review needs to answer. Live testing and other validation activities are included when appropriate to the agreed scope.
-          </p>
-        </div>
-
-        <!-- ============ WHAT A REVIEW PRODUCES ============ -->
-        <div class="article__body">
-          <h2>What a Developer Implementation Review Produces</h2>
-
-          <p>
-            The client receives a documented assessment of the implementation path examined and the concerns identified within it.
-          </p>
-
-          <p>Depending on the agreed scope, deliverables can include:</p>
-
-          <ul>
-            <li>A mapped developer implementation path</li>
-            <li>Relevant product, API, and SDK sources</li>
-            <li>Findings supported by implementation evidence</li>
-            <li>Controlled validation and live API or SDK testing</li>
-            <li>Screenshots and relevant requests and responses</li>
-            <li>JSON, code, and test configuration where applicable</li>
-            <li>An explanation of implementation assumptions and potential consequences</li>
-            <li>Prioritized findings and considerations for further evaluation</li>
-          </ul>
-
-          <p>
-            Each finding connects the implementation step, the assumption a developer could reasonably make, the available evidence, and the potential consequences.
-          </p>
-
-          <p>
-            The result is more than a list of observations. It gives product and engineering teams an independent assessment they can use to evaluate implementation concerns and decide which ones warrant further investigation or remediation.
-          </p>
-
-          <p>
-            The purpose isn't to produce another general review of the product. It's to establish what a developer could reasonably understand from the implementation path, what the evidence confirms, and where assumptions or unclear responsibilities may have meaningful consequences for the company.
-          </p>
-        </div>
-
-        <!-- ============ WHY I BUILT DAXMAC ============ -->
-        <div class="article__body">
-          <h2>Why I Built DaxMac</h2>
-
-          <!-- Founder block inline -->
-          <div class="about-founder">
-            <div class="about-founder__portrait">
-              <img src="assets/goodness.png" alt="Goodness Nwajichukwu">
-            </div>
-
-            <div class="about-founder__meta">
-              <p class="about-founder__name">Goodness Nwajichukwu</p>
-              <p class="about-founder__role">Founder, DaxMac</p>
-            </div>
+          <div class="about-perspective__statement">
+            <span class="about-section__label">The thinking behind our work</span>
+            <h2>
+              Understanding a product is not the same as understanding how someone else will understand it.
+            </h2>
           </div>
 
-          <p>
-            Developer-facing products are built by people who understand how they work. Their customers approach them from the outside.
-          </p>
+          <div class="about-perspective__content">
 
-          <p>
-            Customers make implementation decisions based on the interfaces, behavior, examples, configuration, and information available to them. They don't automatically share the assumptions or internal knowledge of the people who built the product.
-          </p>
+            <p>
+              The people who build a product understand its design, functionality and intended behaviour. They know the decisions behind its architecture and the responsibilities involved in making it work.
+            </p>
 
-          <p>That difference can create implementation gaps even when the product works as intended.</p>
+            <p>
+              Developers approaching that product from the outside do not necessarily share the same knowledge. They form their own understanding through experience, expectations, familiar patterns and the way they interpret what they encounter.
+            </p>
 
-          <p>
-            I built DaxMac to examine that gap independently, from the customer's side. The goal is to understand how developers interpret a product, what they need to do to implement it successfully, and where the available evidence reveals concerns worth addressing.
-          </p>
+            <p>
+              An interpretation can seem entirely reasonable to the person forming it while still differing from how the product actually works or what successful implementation requires.
+            </p>
 
-          <p>
-            The aim is to help companies identify and evaluate implementation risks before those risks create further customer or engineering problems.
-          </p>
+            <p>
+              This difference matters because developers make implementation decisions based on their understanding. What they believe a product handles, what they expect it to do and what they consider their own responsibility can influence how they build and operate with it.
+            </p>
 
-          <p class="article__statement">
-            Understand the assumptions developers form before those assumptions become implementation concerns.
-          </p>
+            <div class="about-highlight">
+              <p>
+                A product can work exactly as intended, its documentation can be accurate, and developers can still form understandings that deserve independent consideration.
+              </p>
+            </div>
 
-          <div class="about-links">
-            <a href="https://www.linkedin.com/in/nwajichukwu-goodness-audits" target="_blank" rel="noopener">Connect with Goodness</a>
-            <a href="https://www.linkedin.com/company/daxmac/" target="_blank" rel="noopener">DaxMac on LinkedIn</a>
-            <a href="https://x.com/daxmachq" target="_blank" rel="noopener">DaxMac on X</a>
           </div>
-        </div>
 
-
-        <!-- ============ CTA ============ -->
-        <div class="article__body cta-block">
-          <h2>Ready to Examine an Implementation Path?</h2>
-
-          <p>
-            If your product is something developers must integrate, configure, deploy, connect, or operate, DaxMac can independently examine that implementation path from the customer's perspective.
-          </p>
-
-          <a class="btn btn--primary" href="mailto:goodness@daxmac.cc">
-            Discuss a Developer Implementation Review →
-          </a>
         </div>
 
       </div>
-    </article>
+    </section>
+
+
+    <!-- 03. WHAT WE EXAMINE -->
+    <section class="about-section about-examine">
+      <div class="wrap">
+
+        <div class="about-section__heading">
+          <span class="about-section__label">What we examine</span>
+
+          <h2>
+            The assumptions behind implementation decisions.
+          </h2>
+
+          <p>
+            Our work considers the mental models developers could naturally form while working with a product, particularly where those understandings could differ from the product's actual operation or implementation requirements.
+          </p>
+        </div>
+
+        <div class="about-examine__grid">
+
+          <div class="about-examine__item">
+            <span class="about-examine__number">01</span>
+            <h3>What the product handles</h3>
+            <p>
+              What a developer might believe the product takes care of automatically, and what they might consequently expect not to manage themselves.
+            </p>
+          </div>
+
+          <div class="about-examine__item">
+            <span class="about-examine__number">02</span>
+            <h3>Where responsibility sits</h3>
+            <p>
+              What developers might assume is already configured, managed or maintained, and where they might believe their own responsibilities begin or end.
+            </p>
+          </div>
+
+          <div class="about-examine__item">
+            <span class="about-examine__number">03</span>
+            <h3>What successful implementation means</h3>
+            <p>
+              What developers might conclude from a successful operation, confirmation or immediate result, and what they might expect that result to mean.
+            </p>
+          </div>
+
+          <div class="about-examine__item">
+            <span class="about-examine__number">04</span>
+            <h3>What happens beyond the immediate task</h3>
+            <p>
+              How an initial understanding could influence subsequent implementation choices, production operations and responsibilities over time.
+            </p>
+          </div>
+
+        </div>
+
+        <p class="about-examine__closing">
+          These are possibilities for independent consideration, not claims that particular developers have formed these beliefs or that every product has these concerns.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- 04. OUR APPROACH -->
+    <section class="about-section">
+      <div class="wrap">
+
+        <div class="about-section__heading">
+          <span class="about-section__label">Our approach</span>
+
+          <h2>
+            Independent thinking, grounded in product understanding.
+          </h2>
+
+          <p>
+            Meaningful independent analysis requires a thorough understanding of the product before considering how developers could interpret it differently. Our approach separates product examination from the independent reasoning that follows.
+          </p>
+        </div>
+
+        <div class="about-method__steps">
+
+          <div class="about-method__step">
+            <div class="about-method__number">01</div>
+
+            <div>
+              <h3>Understand the product</h3>
+
+              <p>
+                We examine the product, its documentation, functionality and developer implementation journey. This builds a thorough understanding of how the product works, what implementation involves and what responsibilities it places on its users.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-method__step">
+            <div class="about-method__number">02</div>
+
+            <div>
+              <h3>Develop an independent perspective</h3>
+
+              <p>
+                With that understanding established, we put the documentation aside and independently consider the mental models developers could form. We explore plausible but potentially incorrect interpretations, expectations and conclusions that could arise from ordinary human reasoning and implementation behaviour.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-method__step">
+            <div class="about-method__number">03</div>
+
+            <div>
+              <h3>Examine the potential implications</h3>
+
+              <p>
+                We consider what could happen if those understandings influence implementation and production. We assess their potential engineering, operational, support and customer-facing consequences, giving particular attention to the possibilities with meaningful business significance.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="about-method__note">
+          Practical interaction and live testing can form part of a review when included in its scope. These activities help develop an understanding of the product and its implementation; they are not presented as proof that a hypothetical developer mental model exists.
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 05. WHY INDEPENDENCE MATTERS -->
+    <section class="about-section about-independence">
+      <div class="wrap">
+
+        <div class="about-section__heading">
+          <span class="about-section__label">Why independence matters</span>
+
+          <h2>
+            Some possibilities are easier to consider from outside the product team.
+          </h2>
+
+          <p>
+            The perspective of the people building a product is essential. But it is not the only perspective that matters.
+          </p>
+        </div>
+
+        <div class="about-independence__body">
+
+          <p>
+            Internal teams naturally understand their products through design intentions, technical decisions and knowledge accumulated during development. That familiarity is valuable, but it can also make it difficult to step outside the assumptions that shaped the product in the first place.
+          </p>
+
+          <p>
+            An independent examination approaches the same product without relying on those internal assumptions. It considers how someone encountering the product from the outside could understand it, including interpretations that may not naturally arise within the team.
+          </p>
+
+          <p>
+            This matters because a developer's understanding can influence more than an initial integration. If an incorrect mental model guides implementation, it could contribute to additional engineering work, operational complexity, support demands, remediation or customer-facing complications.
+          </p>
+
+          <p>
+            DaxMac gives product and engineering teams another perspective to consider when evaluating how their products are implemented and operated by others.
+          </p>
+
+        </div>
+
+        <div class="about-independence__statement">
+          We examine not only how a product is intended to work, but how it could be understood differently by the people implementing it.
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 06. FOUNDER -->
+    <section class="about-section">
+      <div class="wrap">
+
+        <div class="about-founder">
+
+          <div class="about-founder__portrait">
+            <img
+              src="assets/goodness.png"
+              alt="Goodness Nwajichukwu, Founder of DaxMac">
+          </div>
+
+          <div class="about-founder__content">
+
+            <span class="about-section__label">The founder</span>
+
+            <h2>Why I built DaxMac.</h2>
+
+            <p class="about-founder__role">
+              Goodness Nwajichukwu · Founder, DaxMac
+            </p>
+
+            <p>
+              Developer-facing products are built with particular intentions. Their functionality, interfaces and implementation requirements reflect decisions made by the people responsible for creating them.
+            </p>
+
+            <p>
+              But the people who implement those products approach them from a different starting point. They bring their own experiences, expectations and ways of understanding how software works.
+            </p>
+
+            <p>
+              I became interested in the space between those two perspectives: how a product is understood by the people who build it, and how it could be understood by the people who have to implement it.
+            </p>
+
+            <p>
+              I built DaxMac around the idea that this difference deserves more deliberate consideration. Rather than simply examining whether a product works as intended, I wanted to establish an independent practice that considers the understandings developers could form and the implications those understandings could have when carried into production.
+            </p>
+
+            <p>
+              My goal is to give companies a perspective they can use to think more carefully about their products, their implementation experiences and the assumptions that could influence how customers use them.
+            </p>
+
+            <div class="about-founder__links">
+              <a
+                href="https://www.linkedin.com/in/nwajichukwu-goodness-audits"
+                target="_blank"
+                rel="noopener noreferrer">
+                Connect with Goodness →
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/daxmac/"
+                target="_blank"
+                rel="noopener noreferrer">
+                DaxMac on LinkedIn →
+              </a>
+
+              <a
+                href="https://x.com/daxmachq"
+                target="_blank"
+                rel="noopener noreferrer">
+                DaxMac on X →
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 07. FINAL CTA -->
+    <section class="about-cta">
+      <div class="wrap">
+
+        <div class="about-cta__inner">
+
+          <span class="about-section__label">Work with DaxMac</span>
+
+          <h2>
+            Consider what your developers could understand differently.
+          </h2>
+
+          <p>
+            If your company builds products that developers need to integrate, configure, deploy, connect or operate, an independent examination can bring another perspective to the way those products are understood.
+          </p>
+
+          <a class="btn" href="mailto:goodness@daxmac.cc?subject=DaxMac%20Implementation%20Review%20Enquiry">
+            Discuss an Implementation Review →
+          </a>
+
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
-  <!-- ============ FOOTER ============ -->
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
 
       <div class="footer__brand">
         <img class="footer__logo" src="assets/logo.png" alt="DaxMac">
-        <p class="footer__tagline">Independent assessment of developer implementation paths.</p>
+        <p class="footer__tagline">
+          Independent Developer Implementation Reviews.
+        </p>
       </div>
 
       <nav class="footer__col" aria-label="Services">
         <h2 class="footer__head">Services</h2>
         <ul>
-          <li><a href="index.html#services">Developer Implementation Review</a></li>
-          <li><a href="index.html#services">Developer Implementation Review + Live Testing</a></li>
-          <li><a href="index.html#services">Custom Implementation Assessment</a></li>
+          <li>
+            <a href="index.html#services">
+              Developer Implementation Review
+            </a>
+          </li>
+          <li>
+            <a href="index.html#services">
+              Developer Implementation Review + Live Testing
+            </a>
+          </li>
+          <li>
+            <a href="index.html#services">
+              Custom Implementation Assessment
+            </a>
+          </li>
         </ul>
       </nav>
 
       <nav class="footer__col" aria-label="Explore">
         <h2 class="footer__head">Explore</h2>
         <ul>
-          <li><a href="field-notes.html">Blog</a></li>
-          <li><a href="audits.html">independent research</a></li>
+          <li><a href="field-notes.html">Field Notes</a></li>
+          <li><a href="audits.html">Independent Research</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="mailto:goodness@daxmac.cc">Contact</a></li>
         </ul>
@@ -299,8 +938,22 @@
       <nav class="footer__col" aria-label="Connect">
         <h2 class="footer__head">Connect</h2>
         <ul>
-          <li><a href="https://www.linkedin.com/company/daxmac/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://x.com/daxmachq" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/company/daxmac/"
+              target="_blank"
+              rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://x.com/daxmachq"
+              target="_blank"
+              rel="noopener noreferrer">
+              X
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -308,13 +961,16 @@
 
     <div class="wrap site-footer__base">
       <p class="footer__social">
-        <a href="https://www.linkedin.com/company/daxmac/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://www.linkedin.com/company/daxmac/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        ·
         <a href="https://x.com/daxmachq" target="_blank" rel="noopener noreferrer">X</a>
       </p>
+
       <p class="footer__copy">© 2026 DaxMac</p>
     </div>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
